@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Azz Visual — Photography Studio, Tlemcen</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4f4f2;
+        --bg2: #fff;
+        --fg: #0c0c0c;
+        --mute: #666;
+        --line: #d4d4d0;
+        --t1: #c9c9c6;
+        --t2: #8f8f8c;
+        --btn: #0c0c0c;
+        --btnfg: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #070707;
+          --bg2: #101010;
+          --fg: #f2f2f0;
+          --mute: #9a9a96;
+          --line: #2a2a2a;
+          --t1: #2c2c2c;
+          --t2: #0e0e0e;
+          --btn: #f2f2f0;
+          --btnfg: #0c0c0c;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #070707;
+        --bg2: #101010;
+        --fg: #f2f2f0;
+        --mute: #9a9a96;
+        --line: #2a2a2a;
+        --t1: #2c2c2c;
+        --t2: #0e0e0e;
+        --btn: #f2f2f0;
+        --btnfg: #0c0c0c;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 70px;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: Montserrat, system-ui, sans-serif;
+        transition:
+          background 0.3s,
+          color 0.3s;
+        overflow-x: hidden;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 9;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      nav .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        gap: 12px;
+      }
+      .logo {
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        font-size: 18px;
+      }
+      .links {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-left: auto;
+      }
+      .links a {
+        color: var(--fg);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        padding-bottom: 3px;
+      }
+      .links a:hover {
+        border-color: var(--fg);
+      }
+      .tools {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .pill {
+        background: none;
+        border: 1px solid var(--line);
+        color: var(--fg);
+        border-radius: 20px;
+        padding: 6px 12px;
+        min-height: 34px;
+        font:
+          600 11px Montserrat,
+          sans-serif;
+        cursor: pointer;
+      }
+      .burger {
+        display: none;
+        font-size: 16px;
+        line-height: 1;
+        padding: 7px 12px;
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--mute);
+        margin: 0 0 6px;
+      }
+      h1 {
+        font-size: clamp(48px, 9vw, 104px);
+        line-height: 0.95;
+        margin: 8px 0 18px;
+        font-weight: 800;
+      }
+      h2 {
+        font-size: clamp(26px, 4vw, 38px);
+        margin: 0 0 28px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+      section {
+        padding: 72px 0;
+        border-top: 1px solid var(--line);
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 32px;
+        align-items: center;
+        padding: 56px 0;
+        border: 0;
+      }
+      .role {
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .bio {
+        max-width: 480px;
+        color: var(--mute);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      .portrait {
+        aspect-ratio: 4/5;
+        background: linear-gradient(160deg, var(--t1), var(--t2));
+        display: flex;
+        align-items: flex-end;
+        padding: 16px;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        color: var(--mute);
+        text-transform: uppercase;
+        border: 1px solid var(--line);
+      }
+      .cta {
+        display: inline-block;
+        margin: 8px 10px 0 0;
+        padding: 12px 22px;
+        background: var(--btn);
+        color: var(--btnfg);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        border: 1px solid var(--btn);
+      }
+      .cta.alt {
+        background: none;
+        color: var(--fg);
+        border-color: var(--fg);
+      }
+      .services,
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .svc svg {
+        width: 38px;
+        height: 38px;
+        stroke: var(--fg);
+        fill: none;
+        stroke-width: 1.5;
+        margin-bottom: 12px;
+      }
+      .svc h3 {
+        margin: 0 0 6px;
+        font-size: 14px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .svc p {
+        margin: 0;
+        color: var(--mute);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .thumb {
+        position: relative;
+        aspect-ratio: 4/3;
+        border: 1px solid var(--line);
+        overflow: hidden;
+        background: #000;
+      }
+      .thumb video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background: #000;
+      }
+      .meta {
+        margin-top: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      .clients {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+      }
+      .cl {
+        display: grid;
+        place-items: center;
+        min-height: 90px;
+        border: 1px solid var(--line);
+        background: var(--bg2);
+        color: var(--mute);
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-align: center;
+        padding: 10px;
+        transition:
+          color 0.3s,
+          border-color 0.3s;
+      }
+      .cl:hover {
+        color: var(--fg);
+        border-color: var(--fg);
+      }
+      .stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px 64px;
+      }
+      .stat b {
+        display: block;
+        font-size: clamp(34px, 6vw, 56px);
+        font-weight: 800;
+      }
+      .stat span {
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+      .contact {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: start;
+      }
+      .contact h2 {
+        font-size: clamp(28px, 4vw, 42px);
+        line-height: 1.1;
+      }
+      .lines p {
+        margin: 0 0 14px;
+        font-size: 15px;
+      }
+      .lines a {
+        color: var(--fg);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 22px 0;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: space-between;
+      }
+      footer a {
+        color: var(--fg);
+        text-decoration: none;
+      }
+
+      @media (max-width: 900px) {
+        .services,
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .clients {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 480px) {
+        .clients {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          padding: 0 16px;
+        }
+        nav .wrap {
+          height: 58px;
+        }
+        .burger {
+          display: block;
+        }
+        .links {
+          display: none;
+          position: absolute;
+          top: 58px;
+          left: 0;
+          right: 0;
+          background: var(--bg);
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0;
+          padding: 6px 16px 14px;
+          border-bottom: 1px solid var(--line);
+          margin-left: 0;
+        }
+        .links.open {
+          display: flex;
+        }
+        .links a {
+          display: block;
+          padding: 14px 0;
+          font-size: 13px;
+          border-bottom: 1px solid var(--line);
+        }
+        .tools {
+          margin-left: auto;
+        }
+        .hero,
+        .contact {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .hero {
+          padding: 32px 0;
+        }
+        .portrait {
+          order: -1;
+          aspect-ratio: 16/10;
+        }
+        section {
+          padding: 48px 0;
+        }
+        .cta {
+          display: block;
+          text-align: center;
+          margin: 10px 0 0;
+        }
+        .stats {
+          gap: 20px 36px;
+        }
+        footer .wrap {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+      @media (max-width: 600px) {
+        .services,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        h2 {
+          margin-bottom: 20px;
+        }
+      }
+      /* ===== Clients & collaborations ===== */
+      .clients {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 32px 72px;
+        padding: 8px 0;
+      }
+      .cl {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 72px;
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      .cl img {
+        height: 100%;
+        width: auto;
+        max-width: 170px;
+        object-fit: contain;
+        display: block;
+      }
+
+      /* Mobile */
+      @media (max-width: 760px) {
+        .clients {
+          gap: 24px 40px;
+        }
+        .cl {
+          height: 52px;
+        }
+        .cl img {
+          max-width: 120px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap">
+        <div class="logo">AZ</div>
+        <div class="links" id="menu">
+          <a href="#home" data-i="n1"></a>
+          <a href="#about" data-i="n2"></a>
+          <a href="#work" data-i="n3"></a>
+          <a href="#services" data-i="n4"></a>
+          <a href="#contact" data-i="n5"></a>
+        </div>
+        <div class="tools">
+          <button class="pill" id="lg" aria-label="Language">EN</button>
+          <button class="pill" id="tg" aria-label="Theme"></button>
+          <button
+            class="pill burger"
+            id="bg"
+            aria-label="Menu"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="home">
+      <div class="wrap hero">
+        <div>
+          <p class="eyebrow" data-i="who"></p>
+          <h1>AZZ<br />VISUAL.</h1>
+          <p class="role" data-i="role"></p>
+          <p class="bio" id="about" data-i="bio"></p>
+          <a class="cta" href="tel:+213557624044" data-i="call"></a
+          ><a
+            class="cta alt"
+            href="https://www.instagram.com/azz_visual/"
+            target="_blank"
+            rel="noopener"
+            data-i="dm"
+          ></a>
+        </div>
+        <div class="portrait" data-i="photo"></div>
+      </div>
+
+      <section id="services">
+        <div class="wrap">
+          <p class="eyebrow" data-i="s1"></p>
+          <h2 data-i="whatido"></h2>
+          <div class="services">
+            <div class="svc">
+              <svg viewBox="0 0 40 40">
+                <rect x="5" y="14" width="22" height="16" rx="2" />
+                <path d="M27 20l8-4v12l-8-4" />
+                <circle cx="12" cy="10" r="4" />
+                <circle cx="22" cy="10" r="4" />
+              </svg>
+              <h3 data-i="v1t"></h3>
+              <p data-i="v1d"></p>
+            </div>
+            <div class="svc">
+              <svg viewBox="0 0 40 40">
+                <rect x="11" y="4" width="18" height="32" rx="3" />
+                <path d="M17 8h6" />
+                <path d="M17 17l8 4-8 4z" />
+              </svg>
+              <h3 data-i="v2t"></h3>
+              <p data-i="v2d"></p>
+            </div>
+            <div class="svc">
+              <svg viewBox="0 0 40 40">
+                <path d="M6 32V20M14 32V12M22 32V24M30 32V8M4 34h32" />
+              </svg>
+              <h3 data-i="v3t"></h3>
+              <p data-i="v3d"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="wrap">
+          <p class="eyebrow" data-i="w1"></p>
+          <h2 data-i="w1"></h2>
+          <div class="grid">
+            <div class="card">
+              <div class="thumb">
+                <video
+                  controls
+                  preload="metadata"
+                  playsinline
+                  src="videos/video-1.mp4#t=0.5"
+                ></video>
+              </div>
+              <div class="meta"></div>
+            </div>
+            <div class="card">
+              <div class="thumb">
+                <video
+                  controls
+                  preload="metadata"
+                  playsinline
+                  src="videos/video-2.mp4#t=0.5"
+                ></video>
+              </div>
+              <div class="meta"></div>
+            </div>
+            <div class="card">
+              <div class="thumb">
+                <video
+                  controls
+                  preload="metadata"
+                  playsinline
+                  src="videos/video-3.mp4#t=0.5"
+                ></video>
+              </div>
+              <div class="meta"></div>
+            </div>
+            <div class="card">
+              <div class="thumb">
+                <video
+                  controls
+                  preload="metadata"
+                  playsinline
+                  src="videos/video-4.mp4#t=0.5"
+                ></video>
+              </div>
+              <div class="meta"></div>
+            </div>
+            <div class="card">
+              <div class="thumb">
+                <video
+                  controls
+                  preload="metadata"
+                  playsinline
+                  src="videos/video-5.mp4#t=0.5"
+                ></video>
+              </div>
+              <div class="meta"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="clients">
+        <div class="wrap">
+          <p class="eyebrow" data-i="cl1"></p>
+          <h2 data-i="cl2"></h2>
+          <div class="clients">
+            <div class="clients">
+              <div class="cl" data-name="1">
+                <img src="logos/billitos.png" alt="Billitos" loading="lazy" />
+              </div>
+              <div class="cl" data-name="1">
+                <img
+                  src="logos/cosmetique benyelles.PNG"
+                  alt="Cosmétique Benyelles"
+                  loading="lazy"
+                />
+              </div>
+              <div class="cl" data-name="1">
+                <img
+                  src="logos/dzfidelite.webp"
+                  alt="DZ Fidélité"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <p class="eyebrow">Instagram</p>
+          <h2>@azz_visual</h2>
+          <div class="stats">
+            <div class="stat"><b>19</b><span data-i="posts"></span></div>
+            <div class="stat"><b>258</b><span data-i="fol"></span></div>
+            <div class="stat"><b>Tlemcen</b><span data-i="loc"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="wrap contact">
+          <div>
+            <p class="eyebrow" data-i="c1"></p>
+            <h2 data-i="c2"></h2>
+          </div>
+          <div class="lines">
+            <p>📞 <a href="tel:+213557624044">0557 62 40 44</a></p>
+            <p>
+              📩
+              <a
+                href="https://www.instagram.com/azz_visual/"
+                target="_blank"
+                rel="noopener"
+                data-i="c3"
+              ></a>
+            </p>
+            <p>📍 Tlemcen, Algérie</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span data-i="rights"></span
+        ><a
+          href="https://www.instagram.com/azz_visual/"
+          target="_blank"
+          rel="noopener"
+          >Instagram</a
+        >
+      </div>
+    </footer>
+
+    <script>
+      var T = {
+        fr: {
+          n1: "Accueil",
+          n2: "À propos",
+          n3: "Portfolio",
+          n4: "Services",
+          n5: "Contact",
+          who: "Qui suis-je",
+          role: "Photographe. Vidéaste. Créateur de contenu.",
+          bio: "Azz Visual est un studio de photographie basé à Tlemcen. Je crée des vidéos publicitaires pour les magasins, du contenu créatif pour les réseaux sociaux et je gère votre présence en ligne, pour que votre commerce se démarque.",
+          call: "Appeler",
+          dm: "Message Instagram",
+          photo: "Portrait — à remplacer",
+          s1: "Section 1",
+          whatido: "Ce que je fais",
+          v1t: "Vidéos publicitaires",
+          v1d: "Des vidéos percutantes pour mettre en valeur votre magasin et vos produits.",
+          v2t: "Reels & Stories",
+          v2d: "Du contenu créatif et dynamique, pensé pour Instagram et les réseaux sociaux.",
+          v3t: "Gestion des réseaux sociaux",
+          v3d: "Planification, publication et animation de vos comptes pour faire grandir votre audience.",
+          w1: "Mes réalisations",
+          p: "Vidéo",
+          cl1: "Ils me font confiance",
+          cl2: "Clients & collaborations",
+          cp: "Client",
+          posts: "Publications",
+          fol: "Abonnés",
+          loc: "Localisation",
+          c1: "Me contacter",
+          c2: "Créons ensemble quelque chose d’extraordinaire.",
+          c3: "Écrivez-moi en message privé (DM)",
+          rights: "© 2026 Azz Visual. Tous droits réservés.",
+        },
+        en: {
+          n1: "Home",
+          n2: "About",
+          n3: "Portfolio",
+          n4: "Services",
+          n5: "Contact",
+          who: "Who am I",
+          role: "Photographer. Videographer. Content creator.",
+          bio: "Azz Visual is a photography studio based in Tlemcen. I create promotional videos for shops, creative content for social media, and manage your online presence so your business stands out.",
+          call: "Call",
+          dm: "Instagram DM",
+          photo: "Portrait — replace with photo",
+          s1: "Section 1",
+          whatido: "What I do",
+          v1t: "Promotional videos",
+          v1d: "Punchy videos that showcase your store and your products.",
+          v2t: "Reels & Stories",
+          v2d: "Creative, dynamic content made for Instagram and social media.",
+          v3t: "Social media management",
+          v3d: "Planning, posting and managing your accounts to grow your audience.",
+          w1: "My work",
+          p: "Video",
+          cl1: "Trusted by",
+          cl2: "Clients & collaborations",
+          cp: "Client",
+          posts: "Posts",
+          fol: "Followers",
+          loc: "Location",
+          c1: "Contact me",
+          c2: "Let’s create something extraordinary.",
+          c3: "Send me a DM on Instagram",
+          rights: "© 2026 Azz Visual. All rights reserved.",
+        },
+      };
+      var lang = "fr",
+        r = document.documentElement;
+      try {
+        lang = localStorage.getItem("lang") || "fr";
+      } catch (e) {}
+      try {
+        var s = localStorage.getItem("theme");
+        if (s) r.setAttribute("data-theme", s);
+      } catch (e) {}
+      function cur() {
+        return (
+          r.getAttribute("data-theme") ||
+          (matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light")
+        );
+      }
+      function render() {
+        var d = T[lang];
+        r.lang = lang;
+        document.querySelectorAll("[data-i]").forEach(function (el) {
+          el.textContent = d[el.dataset.i];
+        });
+        document.getElementById("lg").textContent = lang === "fr" ? "EN" : "FR";
+        document.getElementById("tg").textContent =
+          cur() === "dark"
+            ? lang === "fr"
+              ? "☀ Clair"
+              : "☀ Light"
+            : lang === "fr"
+              ? "☾ Sombre"
+              : "☾ Dark";
+        document.querySelectorAll(".meta").forEach(function (m, i) {
+          m.textContent = d.p + " 0" + (i + 1);
+        });
+        document.querySelectorAll(".cl").forEach(function (c, i) {
+          if (!c.dataset.name) c.textContent = d.cp + " 0" + (i + 1);
+        });
+      }
+      document.getElementById("lg").onclick = function () {
+        lang = lang === "fr" ? "en" : "fr";
+        try {
+          localStorage.setItem("lang", lang);
+        } catch (e) {}
+        render();
+      };
+      document.getElementById("tg").onclick = function () {
+        r.setAttribute("data-theme", cur() === "dark" ? "light" : "dark");
+        try {
+          localStorage.setItem("theme", cur());
+        } catch (e) {}
+        render();
+      };
+      var bg = document.getElementById("bg"),
+        menu = document.getElementById("menu");
+      bg.onclick = function () {
+        var o = menu.classList.toggle("open");
+        bg.setAttribute("aria-expanded", o);
+        bg.textContent = o ? "✕" : "☰";
+      };
+      menu.addEventListener("click", function (e) {
+        if (e.target.tagName === "A") {
+          menu.classList.remove("open");
+          bg.textContent = "☰";
+          bg.setAttribute("aria-expanded", "false");
+        }
+      });
+      render();
+    </script>
+  </body>
+</html>
