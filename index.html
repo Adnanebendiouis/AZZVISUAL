@@ -903,6 +903,43 @@
         opacity: 1;
         pointer-events: auto;
       }
+      /* ===== Contact icons ===== */
+      .ct {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0 0 14px;
+        color: var(--fg);
+        text-decoration: none;
+        font-size: 15px;
+      }
+      .ico {
+        width: 42px;
+        height: 42px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        transition:
+          background 0.25s,
+          color 0.25s,
+          border-color 0.25s;
+      }
+      .ico svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      a.ct:hover .ico {
+        background: var(--btn);
+        color: var(--btnfg);
+        border-color: var(--btn);
+      }
     </style>
   </head>
   <body>
@@ -1209,46 +1246,91 @@
             <h2 data-i="c2">Créons ensemble quelque chose d’extraordinaire.</h2>
           </div>
           <div class="lines">
-            <p>📞 <a href="tel:+213557624044">0557 62 40 44</a></p>
-            <p>
-              💬
-              <a
-                class="wa"
-                href="https://wa.me/213559809119"
-                target="_blank"
-                rel="noopener"
-                >WhatsApp</a
-              >
-            </p>
-            <p>
-              📩
-              <a
-                href="https://www.instagram.com/azz_visual/"
-                target="_blank"
-                rel="noopener"
-                data-i="c3"
-                >Écrivez-moi en message privé (DM)</a
-              >
-            </p>
-            <p>
-              🎵
-              <a
-                href="https://www.tiktok.com/@amine.azzouni8"
-                target="_blank"
-                rel="noopener"
-                >TikTok</a
-              >
-            </p>
-            <p>
-              👍
-              <a
-                href="https://www.facebook.com/profile.php?id=61570810828219"
-                target="_blank"
-                rel="noopener"
-                >Facebook</a
-              >
-            </p>
-            <p>📍 Tlemcen, Algérie</p>
+            <a class="ct" href="tel:+213557624044">
+              <span class="ico">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  />
+                </svg>
+              </span>
+              <span>0557 62 40 44</span>
+            </a>
+
+            <a
+              class="ct wa"
+              href="https://wa.me/213559809119"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="ico">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                  <path
+                    d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"
+                  />
+                </svg>
+              </span>
+              <span>WhatsApp</span>
+            </a>
+
+            <a
+              class="ct"
+              href="https://www.instagram.com/azz_visual/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="ico">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r=".6" fill="currentColor" />
+                </svg>
+              </span>
+              <span data-i="c3">Écrivez-moi en message privé (DM)</span>
+            </a>
+
+            <a
+              class="ct"
+              href="https://www.tiktok.com/@amine.azzouni8"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="ico">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M21 7.917v4.034a9.948 9.948 0 0 1-5-1.951v4.5a6.5 6.5 0 1 1-8-6.326v4.326a2.5 2.5 0 1 0 4 2v-11.5h4.083a6.005 6.005 0 0 0 4.917 4.917z"
+                  />
+                </svg>
+              </span>
+              <span>TikTok</span>
+            </a>
+
+            <a
+              class="ct"
+              href="https://www.facebook.com/profile.php?id=61570810828219"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="ico">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                  />
+                </svg>
+              </span>
+              <span>Facebook</span>
+            </a>
+
+            <div class="ct">
+              <span class="ico">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <span>Tlemcen, Algérie</span>
+            </div>
           </div>
         </div>
       </section>
