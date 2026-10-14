@@ -4,8 +4,33 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Azz Visual — Photography Studio, Tlemcen</title>
+    <meta
+      name="description"
+      content="Azz Visual, studio de photographie et vidéaste à Tlemcen : vidéos publicitaires pour magasins, Reels, Stories et gestion des réseaux sociaux."
+    />
+    <meta name="theme-color" content="#070707" />
+
+    <!-- Aperçu lors du partage (WhatsApp, Facebook, Instagram...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta name="google-site-verification" content="jd4zbuwq8g4jchasIutqVSTGv2N1QrkGljBgb6NTzhs" />
+    <meta
+      property="og:title"
+      content="Azz Visual — Photography Studio, Tlemcen"
+    />
+    <meta
+      property="og:description"
+      content="Vidéos publicitaires pour magasins, Reels, Stories et gestion des réseaux sociaux à Tlemcen."
+    />
+    <!-- Remplacez VOTRE-SITE.vercel.app par votre vrai lien -->
+    <meta
+      property="og:image"
+      content="https://VOTRE-SITE.vercel.app/logos/background.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <link rel="icon" type="image/png" href="logos/azzvisual.png" />
-<link rel="apple-touch-icon" href="logos/azzvisual.png" />
+    <link rel="apple-touch-icon" href="logos/azzvisual.png" />
     <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap"
       rel="stylesheet"
@@ -86,9 +111,96 @@
         gap: 12px;
       }
       .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
         font-weight: 800;
         letter-spacing: 0.15em;
         font-size: 18px;
+        white-space: nowrap;
+      }
+
+      .lg-azz {
+        display: block;
+        animation: lgFade 0.5s ease-out both;
+      }
+
+      /* the line draws itself once, from the center */
+      .lg-line {
+        display: block;
+        width: 2px;
+        height: 1.3em;
+        background: currentColor;
+        transform-origin: center;
+        animation: lgLine 0.45s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      /* VISUAL hides inside the clip, then loops: out, stay, back in, wait */
+      .lg-clip {
+        display: block;
+        overflow: hidden;
+        padding-right: 0.15em;
+      }
+      .lg-visual {
+        display: block;
+        transform: translateX(-115%);
+        animation: lgLoop 7s 0.7s infinite;
+      }
+
+      @keyframes lgFade {
+        from {
+          opacity: 0;
+          transform: translateX(-6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes lgLine {
+        from {
+          transform: scaleY(0);
+        }
+        to {
+          transform: scaleY(1);
+        }
+      }
+      @keyframes lgLoop {
+        0% {
+          transform: translateX(-115%);
+          animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        11% {
+          transform: translateX(0);
+        }
+        68% {
+          transform: translateX(0);
+          animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        79% {
+          transform: translateX(-115%);
+        }
+        100% {
+          transform: translateX(-115%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .lg-azz,
+        .lg-line,
+        .lg-visual {
+          animation: none;
+        }
+        .lg-visual {
+          transform: none;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .logo {
+          font-size: 15px;
+          gap: 8px;
+        }
       }
       .links {
         display: flex;
@@ -154,14 +266,6 @@
         padding: 72px 0;
         border-top: 1px solid var(--line);
       }
-      .hero {
-        display: grid;
-        grid-template-columns: 1.2fr 1fr;
-        gap: 32px;
-        align-items: center;
-        padding: 56px 0;
-        border: 0;
-      }
       .role {
         font-weight: 600;
         font-size: 13px;
@@ -169,22 +273,10 @@
         text-transform: uppercase;
       }
       .bio {
-        max-width: 480px;
+        max-width: 640px;
         color: var(--mute);
         font-size: 14px;
         line-height: 1.7;
-      }
-      .portrait {
-        aspect-ratio: 4/5;
-        background: linear-gradient(160deg, var(--t1), var(--t2));
-        display: flex;
-        align-items: flex-end;
-        padding: 16px;
-        font-size: 11px;
-        letter-spacing: 0.14em;
-        color: var(--mute);
-        text-transform: uppercase;
-        border: 1px solid var(--line);
       }
       .cta {
         display: inline-block;
@@ -198,6 +290,13 @@
         letter-spacing: 0.1em;
         text-transform: uppercase;
         border: 1px solid var(--btn);
+        transition:
+          transform 0.25s,
+          opacity 0.25s;
+      }
+      .cta:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
       }
       .cta.alt {
         background: none;
@@ -236,6 +335,10 @@
         border: 1px solid var(--line);
         overflow: hidden;
         background: #000;
+        transition: border-color 0.3s;
+      }
+      .card:hover .thumb {
+        border-color: var(--fg);
       }
       .thumb video {
         position: absolute;
@@ -328,6 +431,12 @@
         color: var(--fg);
         text-decoration: none;
       }
+      .soc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        justify-content: center;
+      }
 
       @media (max-width: 900px) {
         .services,
@@ -379,17 +488,9 @@
         .tools {
           margin-left: auto;
         }
-        .hero,
         .contact {
           grid-template-columns: 1fr;
           gap: 24px;
-        }
-        .hero {
-          padding: 32px 0;
-        }
-        .portrait {
-          order: -1;
-          aspect-ratio: 16/10;
         }
         section {
           padding: 48px 0;
@@ -405,6 +506,40 @@
         footer .wrap {
           flex-direction: column;
           text-align: center;
+        }
+        .hero-banner {
+          display: block;
+          min-height: 520px;
+        }
+        .hero-img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          min-height: 0;
+          object-fit: cover;
+          object-position: 70% center;
+        }
+        .hero-shade {
+          display: block;
+          background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.82) 0%,
+            rgba(0, 0, 0, 0.68) 50%,
+            rgba(0, 0, 0, 0.9) 100%
+          );
+        }
+        .hero-text {
+          position: relative;
+          min-height: 520px;
+          padding: 48px 16px 40px;
+          align-items: center;
+        }
+        .hero-copy {
+          text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+        }
+        .hero-banner .bio {
+          color: #e2e2dd;
         }
       }
       @media (max-width: 600px) {
@@ -454,12 +589,148 @@
           max-width: 120px;
         }
       }
+
+      /* ===== Hero banner ===== */
+      .hero-banner {
+        position: relative;
+        overflow: hidden;
+        background: #000;
+        color: #fff;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: 440px;
+        object-fit: cover;
+        object-position: right center;
+      }
+      .hero-shade {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.95) 0%,
+          rgba(0, 0, 0, 0.8) 35%,
+          rgba(0, 0, 0, 0) 68%
+        );
+      }
+      .hero-text {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .hero-copy {
+        max-width: 560px;
+      }
+      .hero-banner .eyebrow {
+        color: #b5b5b0;
+      }
+      .hero-banner .role {
+        color: #fff;
+      }
+      .hero-banner .bio {
+        color: #c9c9c4;
+      }
+      .hero-banner .cta {
+        background: #fff;
+        color: #0c0c0c;
+        border-color: #fff;
+      }
+      .hero-banner .cta.alt {
+        background: none;
+        color: #fff;
+        border-color: #fff;
+      }
+
+      /* ===== Active menu link ===== */
+      .links a.active {
+        border-color: var(--fg);
+      }
+
+      /* ===== Scroll reveal ===== */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+        transition-delay: var(--d, 0s);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      /* ===== Floating buttons ===== */
+      .wa-float {
+        position: fixed;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        z-index: 20;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #25d366;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        transition: transform 0.25s;
+      }
+      .wa-float:hover {
+        transform: scale(1.08);
+      }
+      .wa-float svg {
+        width: 30px;
+        height: 30px;
+        fill: #fff;
+      }
+      .to-top {
+        position: fixed;
+        right: 22px;
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+        z-index: 20;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--fg);
+        font-size: 18px;
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+      .to-top.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
     </style>
   </head>
   <body>
     <nav>
       <div class="wrap">
-        <div class="logo">AZZ | VISUAL</div>
+        <div class="logo" aria-label="Azz Visual">
+          <span class="lg-azz">AZZ</span>
+          <span class="lg-line"></span>
+          <span class="lg-clip"><span class="lg-visual">VISUAL</span></span>
+        </div>
         <div class="links" id="menu">
           <a href="#home" data-i="n1"></a>
           <a href="#about" data-i="n2"></a>
@@ -483,23 +754,26 @@
     </nav>
 
     <main id="home">
-      <div class="wrap hero">
-        <div>
-          <p class="eyebrow" data-i="who"></p>
-          <h1>AZZ<br />VISUAL.</h1>
-          <p class="role" data-i="role"></p>
-          <p class="bio" id="about" data-i="bio"></p>
-          <a class="cta" href="tel:+213557624044" data-i="call"></a
-          ><a
-            class="cta alt"
-            href="https://www.instagram.com/azz_visual/"
-            target="_blank"
-            rel="noopener"
-            data-i="dm"
-          ></a>
+      <header class="hero-banner">
+        <img class="hero-img" src="logos/background.jpg" alt="Azz Visual" />
+        <div class="hero-shade"></div>
+        <div class="hero-text">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i="who"></p>
+            <h1>AZZ<br />VISUAL.</h1>
+            <p class="role" data-i="role"></p>
+            <p class="bio" id="about" data-i="bio"></p>
+            <a class="cta" href="tel:+213557624044" data-i="call"></a
+            ><a
+              class="cta alt"
+              href="https://www.instagram.com/azz_visual/"
+              target="_blank"
+              rel="noopener"
+              data-i="dm"
+            ></a>
+          </div>
         </div>
-        <div class="portrait" data-i="photo"></div>
-      </div>
+      </header>
 
       <section id="services">
         <div class="wrap">
@@ -605,24 +879,22 @@
           <p class="eyebrow" data-i="cl1"></p>
           <h2 data-i="cl2"></h2>
           <div class="clients">
-            <div class="clients">
-              <div class="cl" data-name="1">
-                <img src="logos/billitos.PNG" alt="Billitos" loading="lazy" />
-              </div>
-              <div class="cl" data-name="1">
-                <img
-                  src="logos/cosmetique benyelles.PNG"
-                  alt="Cosmétique Benyelles"
-                  loading="lazy"
-                />
-              </div>
-              <div class="cl" data-name="1">
-                <img
-                  src="logos/dzfidelite.webp"
-                  alt="DZ Fidélité"
-                  loading="lazy"
-                />
-              </div>
+            <div class="cl" data-name="1">
+              <img src="logos/billitos.PNG" alt="Billitos" loading="lazy" />
+            </div>
+            <div class="cl" data-name="1">
+              <img
+                src="logos/cosmetique benyelles.PNG"
+                alt="Cosmétique Benyelles"
+                loading="lazy"
+              />
+            </div>
+            <div class="cl" data-name="1">
+              <img
+                src="logos/dzfidelite.webp"
+                alt="DZ Fidélité"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>
@@ -649,6 +921,16 @@
           <div class="lines">
             <p>📞 <a href="tel:+213557624044">0557 62 40 44</a></p>
             <p>
+              💬
+              <a
+                class="wa"
+                href="https://wa.me/+213 559 80 91 19"
+                target="_blank"
+                rel="noopener"
+                >WhatsApp</a
+              >
+            </p>
+            <p>
               📩
               <a
                 href="https://www.instagram.com/azz_visual/"
@@ -656,6 +938,24 @@
                 rel="noopener"
                 data-i="c3"
               ></a>
+            </p>
+            <p>
+              🎵
+              <a
+                href="https://www.tiktok.com/@amine.azzouni8"
+                target="_blank"
+                rel="noopener"
+                >TikTok</a
+              >
+            </p>
+            <p>
+              👍
+              <a
+                href="https://www.facebook.com/profile.php?id=61570810828219"
+                target="_blank"
+                rel="noopener"
+                >Facebook</a
+              >
             </p>
             <p>📍 Tlemcen, Algérie</p>
           </div>
@@ -665,15 +965,54 @@
 
     <footer>
       <div class="wrap">
-        <span data-i="rights"></span
-        ><a
-          href="https://www.instagram.com/azz_visual/"
-          target="_blank"
-          rel="noopener"
-          >Instagram</a
-        >
+        <span data-i="rights"></span>
+        <span class="soc">
+          <a
+            href="https://www.instagram.com/azz_visual/"
+            target="_blank"
+            rel="noopener"
+            >Instagram</a
+          >
+          <a
+            href="https://www.tiktok.com/@amine.azzouni8"
+            target="_blank"
+            rel="noopener"
+            >TikTok</a
+          >
+          <a
+            class="wa"
+            href="https://wa.me/+213 559 80 91 19"
+            target="_blank"
+            rel="noopener"
+            >WhatsApp</a
+          >
+          <a
+            href="https://www.facebook.com/profile.php?id=61570810828219"
+            target="_blank"
+            rel="noopener"
+            >Facebook</a
+          >
+        </span>
       </div>
     </footer>
+
+    <!-- Bouton WhatsApp flottant -->
+    <a
+      class="wa-float wa"
+      href="https://wa.me/+213 559 80 91 19"
+      target="_blank"
+      rel="noopener"
+      aria-label="WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 3C7 3 3 6.9 3 11.700c0 1.800.6 3.400 1.600 4.800L3.400 21l4.700-1.400c1.100.5 2.400.8 3.900.8 5 0 9-3.900 9-8.700S17 3 12 3zm4.200 12.100c-.2.600-1.100 1.100-1.600 1.100-.5.100-1.100.1-3.100-.7-2.500-1-4.100-3.400-4.200-3.600-.1-.2-1-1.300-1-2.500s.6-1.800.9-2c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .5l-.3.500-.3.300c-.1.100-.3.300-.1.600.2.300.7 1.200 1.600 1.900 1.100 1 2 1.300 2.300 1.400.300.100.500.100.600-.1l.9-1c.2-.2.400-.2.600-.1l1.800.9c.3.100.4.200.5.300 0 .1 0 .6-.2 1.200z"
+        />
+      </svg>
+    </a>
+
+    <!-- Bouton retour en haut -->
+    <button class="to-top" id="top" aria-label="Haut de page">↑</button>
 
     <script>
       var T = {
@@ -709,6 +1048,7 @@
           c2: "Créons ensemble quelque chose d’extraordinaire.",
           c3: "Écrivez-moi en message privé (DM)",
           rights: "© 2026 Azz Visual. Tous droits réservés.",
+          wamsg: "Bonjour Azz Visual, je souhaite un devis pour une vidéo.",
         },
         en: {
           n1: "Home",
@@ -742,6 +1082,7 @@
           c2: "Let’s create something extraordinary.",
           c3: "Send me a DM on Instagram",
           rights: "© 2026 Azz Visual. All rights reserved.",
+          wamsg: "Hello Azz Visual, I'd like a quote for a video.",
         },
       };
       var lang = "fr",
@@ -782,6 +1123,10 @@
         document.querySelectorAll(".cl").forEach(function (c, i) {
           if (!c.dataset.name) c.textContent = d.cp + " 0" + (i + 1);
         });
+        document.querySelectorAll("a.wa").forEach(function (a) {
+          a.href =
+            "https://wa.me/213559809119?text=" + encodeURIComponent(d.wamsg);
+        });
       }
       document.getElementById("lg").onclick = function () {
         lang = lang === "fr" ? "en" : "fr";
@@ -812,6 +1157,65 @@
         }
       });
       render();
+
+      /* ===== Scroll reveal ===== */
+      (function () {
+        var els = document.querySelectorAll(
+          "section .eyebrow, section h2, .svc, .card, .clients, .stat, .lines",
+        );
+        els.forEach(function (el) {
+          el.classList.add("reveal");
+          var sibs = el.parentNode.children,
+            i = Array.prototype.indexOf.call(sibs, el);
+          el.style.setProperty("--d", Math.min(i, 5) * 0.1 + "s");
+        });
+        if (!("IntersectionObserver" in window)) {
+          els.forEach(function (el) {
+            el.classList.add("in");
+          });
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                en.target.classList.add("in");
+                io.unobserve(en.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        els.forEach(function (el) {
+          io.observe(el);
+        });
+      })();
+
+      /* ===== Active menu link + back-to-top ===== */
+      (function () {
+        var links = document.querySelectorAll(".links a");
+        var secs = ["services", "work", "contact"];
+        var topBtn = document.getElementById("top");
+        function onScroll() {
+          var current = "home";
+          secs.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el && el.getBoundingClientRect().top <= 140) current = id;
+          });
+          links.forEach(function (a) {
+            a.classList.toggle(
+              "active",
+              a.getAttribute("href") === "#" + current,
+            );
+          });
+          topBtn.classList.toggle("show", window.scrollY > 600);
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+        topBtn.onclick = function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      })();
     </script>
   </body>
 </html>
